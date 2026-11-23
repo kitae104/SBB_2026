@@ -29,7 +29,12 @@
                       th:text="${#lists.size(question.answerList)}"
                       class="badge bg-primary"></span>
             </td>
-            <td>작성자</td>
+            <!-- 작성자 표시 -->
+            <td class="text-center">
+                  <span th:if="${question.author != null}"
+                        th:text="${question.author == null ? '익명' : question.author.username}">
+                  </span>
+            </td>
             <td th:text="${#temporals.format(question.created, 'yyyy-MM-dd HH:mm')}">
                 2026-10-07 10:00
             </td>
