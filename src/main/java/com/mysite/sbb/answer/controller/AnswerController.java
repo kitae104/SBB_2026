@@ -77,10 +77,16 @@ public class AnswerController {
                                BindingResult bindingResult,
                                Principal principal) { // 현재 로그인한 사용자 정보
 
+        if(bindingResult.hasErrors()){
+            return "/answer/modifyForm";
+        }
+
         Answer answer = answerService.getAnswer(id);
+
         if(!answer.getAuthor().getUsername().equals(principal.getName())) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "수정 권한이 없습니다.");
         }
+        
         answerService.modify(answer, answerDto.getContent());
         return "redirect:/question/" +  answer.getQuestion().getId();
     }

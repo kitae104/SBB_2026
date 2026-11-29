@@ -5,6 +5,7 @@ import com.mysite.sbb.answer.entity.Answer;
 import com.mysite.sbb.answer.repository.AnswerRepository;
 import com.mysite.sbb.member.entity.Member;
 import com.mysite.sbb.question.entity.Question;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -31,7 +32,7 @@ public class AnswerService {
 
     public Answer getAnswer(Long id) {
         Answer answer = answerRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("답변을 찾을 수 없습니다: " + id));
+                .orElseThrow(() -> new EntityNotFoundException("답변을 찾을 수 없습니다: " + id));
         return answer;
     }
 

@@ -26,10 +26,10 @@
             <!-- 수정 및 작성자 추가 -->
             <div class="d-flex justify-content-end">
                 <!-- 질문 수정 일시-->
-                <!--<div th:if="${question.updated != null}" class="badge bg-light text-dark p-2 text-start mx-3">
+                <div th:if="${question.updated != null}" class="badge bg-light text-dark p-2 text-start mx-3">
                     <div class="mb-2">수정일 :</div>
                     <div th:text="${#temporals.format(question.updated, 'yyyy-MM-dd HH:mm')}"></div>
-                </div>-->
+                </div>
                 <!-- 질문 작성자 -->
                 <div class="badge bg-warning text-dark p-2 text-start mx-3">
                     <div class="mb-2">
@@ -88,10 +88,10 @@
                 <!-- 수정일 및 작성자 정보 -->
                 <div class="d-flex justify-content-end">
                     <!-- 답변 수정 일시-->
-                    <!--<div th:if="${answer.updated != null}" class="badge bg-light text-dark p-2 text-start mx-3">
+                    <div th:if="${answer.updated != null}" class="badge bg-light text-dark p-2 text-start mx-3">
                         <div class="mb-2">수정일 :</div>
                         <div th:text="${#temporals.format(answer.updated, 'yyyy-MM-dd HH:mm')}"></div>
-                    </div>-->
+                    </div>
 
                     <!-- 답변 작성자 -->
                     <div class="badge bg-info text-dark p-2 text-start mx-3">
@@ -172,7 +172,7 @@
 
 <th:block layout:fragment="script">
     <script type="text/javascript">
-        $(document).ready(function () {
+        $(function () {
             // 삭제 버튼 클릭 이벤트
             $('.delete').click(function () {
                 if (confirm('정말 삭제하시겠습니까?')) {
@@ -180,7 +180,6 @@
                     window.location.href = uri;
                 }
             });
-
         });
     </script>
 </th:block>
